@@ -1,0 +1,12 @@
+{
+  "target_cluster": "dedupe:edge_order",
+  "hypothesis": "v0 sorts a set, which discards first-seen order and duplicates. Three dev tasks in the same cluster fail edge_order.",
+  "lesson": "Preserve the first occurrence of each item in encounter order while removing duplicates. Remove the configured sentinel before processing. When reverse is enabled, reverse the retained first-seen sequence.",
+  "evidence_task_ids": [
+    "dev-dedupe-0ca8583033",
+    "dev-dedupe-8b4a15e2ea",
+    "dev-dedupe-d3da4beb4a"
+  ],
+  "predicted_delta_pp": 15,
+  "predicted_token_change_pct": 2
+}
