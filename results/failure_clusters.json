@@ -92,7 +92,7 @@
         "task_id": "dev-dedupe-d3da4beb4a"
       }
     ],
-    "hypothesis": "",
+    "hypothesis": "Các bản v0 dùng sorted(set(items)), làm mất thứ tự xuất hiện đầu tiên và cách xử lý phần tử lặp. Ba tác vụ dev dedupe cùng trượt edge_order, phù hợp giả thuyết lỗi thứ tự là nguyên nhân lặp lại.",
     "key": "dedupe:edge_order",
     "split": "dev",
     "task_ids": [
