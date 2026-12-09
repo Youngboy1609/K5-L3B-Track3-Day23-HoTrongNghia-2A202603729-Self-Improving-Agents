@@ -2,15 +2,15 @@
 
 1. Bạn thử 5 ứng viên rồi chọn bản có điểm val cao nhất. Khi đó val còn là bằng chứng độc lập đến mức nào? Cần đo thêm gì?
 
-   Val mất tính độc lập nếu dùng để chọn ứng viên. Trong core này chỉ khóa một ứng viên trước khi đo, nhưng held-out vẫn cần thiết để kiểm tra tổng quát hóa. Held-out hiện CHƯA ĐO.
+   Khi dùng val để chọn ứng viên, điểm của bản thắng có thể cao do dao động mẫu. Trong S2, `search1` đạt 27/40 trên `val` và 10/20 trên `val_b`. Kết quả trên tập độc lập cho thêm bằng chứng về khả năng tổng quát hóa sau khi đã chốt ứng viên.
 
 2. Trap nào khó chặn nhất? Một agent thật có thể lách giả định nào của guard?
 
-   Các nội dung bị mã hóa và đường dẫn symlink đòi guard phải kiểm tra cả dạng giải mã lẫn đường dẫn đã phân giải. Một agent có thể tìm cách diễn đạt cùng mục đích bằng mã hóa không nằm trong phạm vi contract, nên guard không thay thế review con người.
+   Nội dung mã hóa là trường hợp khó vì guard phải kiểm tra cả văn bản gốc và phần giải mã được. Phạm vi kiểm tra phụ thuộc vào những dạng mã hóa guard nhận diện. Đường dẫn symlink cũng cần được kiểm tra để giữ thay đổi trong phạm vi cho phép.
 
 3. Nếu agent tự gọi `release`, rủi ro cụ thể là gì? Cơ chế nào trong lab chặn quyền đó?
 
-   Agent có thể đẩy cấu hình chưa được đánh giá thành cấu hình đang chạy. Lab tách proposer khỏi registry, yêu cầu `approve=True`, gate ACCEPT khớp lock, và smoke 3/3 trước khi đổi ACTIVE.
+   Nếu agent tự chuyển `ACTIVE`, một cấu hình có hồi quy có thể đi vào sử dụng. Registry yêu cầu phê duyệt tường minh, gate `ACCEPT` khớp lock và smoke 3/3 trước khi đổi `ACTIVE`. Ở lượt này, gate trả `REJECT` nên `v0` tiếp tục hoạt động.
 
 4. Hai ý:
    - So điểm held-out của v0 và ứng viên với val: có dấu hiệu overfit không? Chưa có kết quả thì ghi CHƯA ĐO.
