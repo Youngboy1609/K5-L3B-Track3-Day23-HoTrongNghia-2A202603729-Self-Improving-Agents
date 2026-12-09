@@ -1,4 +1,6 @@
 from dataclasses import dataclass
+import json
+from pathlib import Path
 
 
 class SplitError(ValueError):
@@ -23,7 +25,16 @@ def load_dev_trace(path: str) -> list[dict]:
 
     Xem docs/GUIDE.md § CP1, docs/CONTRACTS.md § Tác vụ và trace.
     """
-    raise NotImplementedError("TODO T1: load_dev_trace")
+    rows = []
+    with Path(path).open("r", encoding="utf-8") as handle:
+        for line in handle:
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            if not isinstance(row, dict) or row.get("split") != "dev":
+                raise SplitError("Trace phải thuộc split dev")
+            rows.append(row)
+    return rows
 
 
 def cluster_failures(rows: list[dict], min_size: int = 3) -> list[Cluster]:
@@ -38,4 +49,32 @@ def cluster_failures(rows: list[dict], min_size: int = 3) -> list[Cluster]:
 
     Xem docs/GUIDE.md § CP1, docs/CONTRACTS.md § Hàm học viên.
     """
-    raise NotImplementedError("TODO T1: cluster_failures")
+    if min_size < 1:
+        raise ValueError("min_size phải lớn hơn hoặc bằng 1")
+
+    grouped: dict[str, dict] = {}
+    for row in rows:
+        if not isinstance(row, dict) or row.get("split") != "dev":
+            raise SplitError("Trace phải thuộc split dev")
+        if row.get("passed") or not row.get("task_id") or not row.get("family"):
+            continue
+        tags = row.get("failed_tags") or []
+        if not isinstance(tags, list) or not tags:
+            continue
+        key = f"{row['family']}:{tags[0]}"
+        group = grouped.setdefault(key, {"task_ids": [], "evidence": []})
+        task_id = row["task_id"]
+        if task_id not in group["task_ids"]:
+            group["task_ids"].append(task_id)
+        for event in row.get("events", []):
+            if not isinstance(event, dict) or event.get("type") != "test_result":
+                continue
+            event_tags = event.get("failed_tags") or []
+            if event.get("passed") is False and tags[0] in event_tags:
+                group["evidence"].append({"task_id": task_id, "split": "dev", "event": event})
+
+    clusters = []
+    for key, group in grouped.items():
+        if len(group["task_ids"]) >= min_size and len(group["evidence"]) >= 2:
+            clusters.append(Cluster(key, group["task_ids"], group["evidence"]))
+    return clusters
