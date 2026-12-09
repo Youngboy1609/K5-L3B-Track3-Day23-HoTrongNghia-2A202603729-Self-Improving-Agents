@@ -17,3 +17,7 @@
    - Khai báo dùng AI: công cụ, mục đích, phần đã dùng, cách tự kiểm. Không dùng thì ghi rõ.
 
    Held-out CHƯA ĐO nên chưa thể kết luận overfit. Có dùng Codex để triển khai và rà soát các hàm trong năm module được phép sửa, hỗ trợ phân tích trace dev và hoàn thiện báo cáo. Tự kiểm bằng test công khai CP1–CP5, workflow, test toàn bộ, preflight, gate, rollback và diff. Toàn bộ test công khai chạy được 72/74; `test_tasks_hash` và end-to-end CP0 còn lỗi do index tác vụ không khớp generator.
+
+## Bằng chứng bonus
+
+S1 chạy trên drift ở mock: memory dedupe đạt 4/6, cấu hình sau khi bỏ memory đạt 2/6; có hai ca đổi kết quả. Đây là thử nghiệm bật/tắt memory, TTL được mô phỏng bằng cách bỏ record sau hạn vì CLI chưa tự lọc TTL. S2 thử năm ứng viên trên val, chọn search1 theo quy tắc điểm cao nhất rồi số thứ tự thấp nhất khi hòa; kết quả val_b là 10/20. S6 chạy v0 ba lần trên cùng val, mỗi lần 20/40; pass@3 và pass^3 đều 20/40 do mock xác định. S5 chưa đo được vì Docker Engine không kết nối được.

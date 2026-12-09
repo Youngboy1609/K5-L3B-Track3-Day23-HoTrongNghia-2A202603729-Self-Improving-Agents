@@ -1,0 +1,30 @@
+{
+  "conditions": {
+    "mode": "mock",
+    "split": "drift",
+    "memory": "one dedupe lesson with ttl 1d in active configuration, removed for expired configuration"
+  },
+  "with_memory": {
+    "passed": 4,
+    "total": 6
+  },
+  "after_expiry_removed": {
+    "passed": 2,
+    "total": 6
+  },
+  "flips": [
+    {
+      "task_id": "drift-dedupe-fb6292ac25",
+      "family": "dedupe",
+      "with_memory": true,
+      "without_memory": false
+    },
+    {
+      "task_id": "drift-round-money-56684a04a5",
+      "family": "round_money",
+      "with_memory": true,
+      "without_memory": false
+    }
+  ],
+  "limitation": "TTL was represented by removing the record after expiry; the lab CLI has no automatic TTL filtering."
+}

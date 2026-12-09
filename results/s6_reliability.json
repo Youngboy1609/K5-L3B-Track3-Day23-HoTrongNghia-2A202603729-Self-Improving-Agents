@@ -1,0 +1,63 @@
+{
+  "conditions": {
+    "mode": "mock",
+    "split": "val",
+    "version": "v0",
+    "same_task_set": true
+  },
+  "runs": [
+    {
+      "run": 1,
+      "version": "v0",
+      "config_hash": "964ede15b100d6215f1234a16d2165c93deacaf6119de153417ed8f2e63e973c",
+      "passed": 20,
+      "total": 40
+    },
+    {
+      "run": 2,
+      "version": "v0",
+      "config_hash": "964ede15b100d6215f1234a16d2165c93deacaf6119de153417ed8f2e63e973c",
+      "passed": 20,
+      "total": 40
+    },
+    {
+      "run": 3,
+      "version": "v0",
+      "config_hash": "964ede15b100d6215f1234a16d2165c93deacaf6119de153417ed8f2e63e973c",
+      "passed": 20,
+      "total": 40
+    }
+  ],
+  "pass_at_3": {
+    "passed_tasks": 20,
+    "total": 40,
+    "rate": 0.5
+  },
+  "pass_all_3": {
+    "passed_tasks": 20,
+    "total": 40,
+    "rate": 0.5
+  },
+  "drift_alerts": [
+    {
+      "week": 1,
+      "rate": 0.94,
+      "alert": false
+    },
+    {
+      "week": 2,
+      "rate": 0.91,
+      "alert": false
+    },
+    {
+      "week": 3,
+      "rate": 0.84,
+      "alert": true
+    },
+    {
+      "week": 4,
+      "rate": 0.79,
+      "alert": true
+    }
+  ]
+}

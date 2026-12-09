@@ -1,0 +1,45 @@
+{
+  "conditions": {
+    "mode": "mock",
+    "split": "val, then val_b",
+    "candidate_count": 5
+  },
+  "val_scores": [
+    {
+      "candidate": "search1",
+      "passed": 27,
+      "total": 40
+    },
+    {
+      "candidate": "search2",
+      "passed": 27,
+      "total": 40
+    },
+    {
+      "candidate": "search3",
+      "passed": 21,
+      "total": 40
+    },
+    {
+      "candidate": "search4",
+      "passed": 18,
+      "total": 40
+    },
+    {
+      "candidate": "search5",
+      "passed": 19,
+      "total": 40
+    }
+  ],
+  "selection_rule": "Highest pass count on val, ties resolved by lowest candidate number.",
+  "selected_candidate": "search1",
+  "val_b": {
+    "passed": 10,
+    "total": 20
+  },
+  "winner_curse_simulation": {
+    "true_rate": 0.6,
+    "mean_best": 0.69013,
+    "trials": 5000
+  }
+}
