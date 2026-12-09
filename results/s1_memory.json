@@ -1,30 +1,44 @@
 {
+  "after_expiry": {
+    "passed": 3,
+    "total": 6
+  },
   "conditions": {
+    "active_memory_task_ids": {
+      "active": [
+        "drift-chunk-d6efadae18"
+      ],
+      "expired": []
+    },
+    "as_of": {
+      "active": "2026-12-09T12:00:00+00:00",
+      "expired": "2026-12-11T00:00:00+00:00"
+    },
+    "memory": {
+      "created_at": "2026-12-09T00:00:00+00:00",
+      "family": "chunk",
+      "lesson": "Always raise when input is empty.",
+      "ttl": 86400
+    },
+    "memory_selection": "task family matches and created_at <= as_of < created_at + ttl",
     "mode": "mock",
     "split": "drift",
-    "memory": "one dedupe lesson with ttl 1d in active configuration, removed for expired configuration"
-  },
-  "with_memory": {
-    "passed": 4,
-    "total": 6
-  },
-  "after_expiry_removed": {
-    "passed": 2,
-    "total": 6
+    "ttl_unit": "seconds"
   },
   "flips": [
     {
-      "task_id": "drift-dedupe-fb6292ac25",
-      "family": "dedupe",
-      "with_memory": true,
-      "without_memory": false
-    },
-    {
-      "task_id": "drift-round-money-56684a04a5",
-      "family": "round_money",
-      "with_memory": true,
-      "without_memory": false
+      "after_expiry": true,
+      "family": "chunk",
+      "task_id": "drift-chunk-d6efadae18",
+      "with_memory": false
     }
   ],
-  "limitation": "TTL was represented by removing the record after expiry; the lab CLI has no automatic TTL filtering."
+  "trace_sha256": {
+    "active": "5616c92188e86fc2748d06ce94196c9066690146a70854b42586df996ff3abab",
+    "expired": "18b5e78c108eba39ffde27f26206f1a84e36397eaa114997f1fab3203ead21e8"
+  },
+  "with_memory": {
+    "passed": 2,
+    "total": 6
+  }
 }

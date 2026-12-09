@@ -16,8 +16,10 @@
    - So điểm held-out của v0 và ứng viên với val: có dấu hiệu overfit không? Chưa có kết quả thì ghi CHƯA ĐO.
    - Khai báo dùng AI: công cụ, mục đích, phần đã dùng, cách tự kiểm. Không dùng thì ghi rõ.
 
-   Held-out CHƯA ĐO nên chưa thể kết luận overfit. Có dùng Codex để triển khai và rà soát các hàm trong năm module được phép sửa, hỗ trợ phân tích trace dev và hoàn thiện báo cáo. Tự kiểm bằng test công khai CP1–CP5, workflow, test toàn bộ, preflight, gate, rollback và diff. Toàn bộ test công khai chạy được 72/74; `test_tasks_hash` và end-to-end CP0 còn lỗi do index tác vụ không khớp generator.
+   Held-out CHƯA ĐO nên chưa thể kết luận overfit. Có dùng Codex để triển khai và rà soát các hàm trong năm module được phép sửa, hỗ trợ phân tích trace dev và hoàn thiện báo cáo. Toàn bộ 74 test công khai đạt trên Linux với Python 3.12.16. CP0 kiểm lại trên cùng môi trường đạt 9/20 tác vụ dev, khớp trace đã nộp ở từng tác vụ. Windows ghi CRLF khi sinh bộ tác vụ, làm lệch SHA-256 so với dữ liệu frozen dùng LF. Bằng chứng preflight Linux được bổ sung sau CP6 và các commit khóa ngưỡng, khóa ứng viên và đo val vẫn theo thứ tự ban đầu.
 
 ## Bằng chứng bonus
 
-S1 chạy trên drift ở mock: memory dedupe đạt 4/6, cấu hình sau khi bỏ memory đạt 2/6; có hai ca đổi kết quả. Đây là thử nghiệm bật/tắt memory, TTL được mô phỏng bằng cách bỏ record sau hạn vì CLI chưa tự lọc TTL. S2 thử năm ứng viên trên val, chọn search1 theo quy tắc điểm cao nhất rồi số thứ tự thấp nhất khi hòa; kết quả val_b là 10/20. S6 chạy v0 ba lần trên cùng val, mỗi lần 20/40; pass@3 và pass^3 đều 20/40 do mock xác định. S5 chưa đo được vì Docker Engine không kết nối được.
+S1 đo trên sáu tác vụ `drift` ở mock. Bộ lọc chỉ đưa memory vào tác vụ cùng `family` khi thời điểm đo nằm trong TTL. Kết quả tăng từ 2/6 lên 3/6 sau khi memory hết hạn. Tác vụ `drift-chunk-d6efadae18` chuyển từ trượt sang đạt. Mock dùng hash cấu hình để chọn bản vá nên phép đo ghi nhận kết quả của hai cấu hình trên tập này.
+
+S2 thử năm ứng viên trên `val` và chọn `search1` theo điểm cao nhất, ưu tiên số thứ tự thấp nhất khi hòa. Ứng viên đạt 10/20 trên `val_b`. S5 chạy cùng fixture qua Docker và subprocess. Cả hai đều đạt, không timeout hay gặp lỗi. S6 chạy v0 ba lần trên cùng `val`, mỗi lần đạt 20/40. Hai tỷ lệ `pass@3` và `pass^3` đều bằng 20/40 trong mode mock.
